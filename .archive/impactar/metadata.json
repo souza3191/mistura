@@ -1,0 +1,7 @@
+{
+  "name": "Impactar PRO",
+  "description": "Uma suíte de conteúdo com IA para Terapeutas, para criar posts, artes, logos e planejar conteúdo para gerar mais impacto.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

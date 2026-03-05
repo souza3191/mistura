@@ -1,0 +1,7 @@
+{
+  "name": "agencIA sem supa",
+  "description": "Um estrategista de conteúdo com IA que pesquisa qualquer nicho para gerar posts de Instagram e artigos de blog de alta qualidade, completos com texto e visuais impressionantes.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

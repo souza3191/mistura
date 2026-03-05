@@ -1,0 +1,74 @@
+{
+    "_instrucoes": "COPIE este arquivo para %APPDATA%\\Claude\\claude_desktop_config.json e substitua os tokens. Depois reinicie o Claude Desktop.",
+    "_tokens_necessarios": {
+        "github": "https://github.com/settings/tokens (escopo: repo, read:org)",
+        "tavily": "https://app.tavily.com (cadastro gratis)",
+        "firecrawl": "https://firecrawl.dev (cadastro gratis)"
+    },
+    "mcpServers": {
+        "shadcn": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "shadcn-mcp-server"
+            ],
+            "_descricao": "Componentes UI prontos e acessiveis. GRATIS."
+        },
+        "context7": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@upstash/context7-mcp"
+            ],
+            "_descricao": "Documentacao atualizada de qualquer lib. GRATIS. Elimina alucinacoes."
+        },
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest"
+            ],
+            "_descricao": "Browser automation: screenshots, testes, validacao visual. GRATIS."
+        },
+        "sequential-thinking": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-sequential-thinking"
+            ],
+            "_descricao": "Raciocinio passo-a-passo para tarefas complexas. GRATIS."
+        },
+        "github": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-github"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "SUBSTITUA_PELO_SEU_TOKEN"
+            },
+            "_descricao": "Commit, push, PR automatico. GRATIS."
+        },
+        "tavily": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "tavily-mcp"
+            ],
+            "env": {
+                "TAVILY_API_KEY": "SUBSTITUA_PELA_SUA_CHAVE"
+            },
+            "_descricao": "Pesquisa web em tempo real. 1000 buscas/mes GRATIS."
+        },
+        "firecrawl": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "firecrawl-mcp"
+            ],
+            "env": {
+                "FIRECRAWL_API_KEY": "SUBSTITUA_PELA_SUA_CHAVE"
+            },
+            "_descricao": "Extrai dados de qualquer site. 500 paginas/mes GRATIS."
+        }
+    }
+}

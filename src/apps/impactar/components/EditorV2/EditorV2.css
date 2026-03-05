@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Tailwind config mapping for custom colors used in inline styles/HTML */
+.editor-pro-container {
+  --color-primary: #730bda;
+  --color-primary-rgb: 115, 11, 218;
+  --color-background-light: #f7f5f8;
+  --color-background-dark: #0a0a0a;
+  --color-surface-dark: #161616;
+  --color-border-dark: #262626;
+
+  font-family: 'Inter', sans-serif;
+}
+
+.canvas-checkerboard {
+  background-image: linear-gradient(45deg, #121212 25%, transparent 25%), linear-gradient(-45deg, #121212 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #121212 75%), linear-gradient(-45deg, transparent 75%, #121212 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.neon-text-gradient {
+  background: linear-gradient(to right, #730bda, #e0aaff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(115, 11, 218, 0.6));
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 10px;
+}
+
+/* Ensure range inputs match the dark theme nicely (optional extra polish not in HTML but good practice) */
+input[type="range"] {
+  accent-color: #730bda;
+}

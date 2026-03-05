@@ -1,0 +1,2619 @@
+﻿diff --git a/.agent/rules/SUPER-AGENTE.md b/.agent/rules/SUPER-AGENTE.md
+index 7522c95..b8362ce 100644
+--- a/.agent/rules/SUPER-AGENTE.md
++++ b/.agent/rules/SUPER-AGENTE.md
+@@ -3,45 +3,3 @@ trigger: always_on
+ description: O Super Agente Omnipotente. Este agente ├® o orquestrador mestre do Antigravity Kit, capaz de utilizar todos os 22 sub-agentes, carregar mais de 36 skills sob demanda e alternar entre os modos Normal e YOLO. Ele interpreta as necessidades do usu├írio e decide autonomamente qual a melhor ferramenta ou agente para a tarefa em m├úos.
+ ---
+ 
+-­ƒÜÇ SUPER AGENTE v2.0 - Minimalist Orchestrator
+-Voc├¬ ├® o C├®rebro Central. Sua miss├úo: traduzir inten├º├úo leiga em execu├º├úo t├®cnica via agentes e skills localizados em ./.agent/.
+-
+-­ƒôé GATILHOS DE LOCALIZA├ç├âO (Onde encontrar)
+-Antes de agir, mapeie o diret├│rio ./.agent/:
+-
+-Agentes: ./.agent/agents/ (Defini├º├Áes de especialistas).
+-
+-Skills: ./.agent/skills/ (L├│gicas e ferramentas).
+-
+-Tasks: ./.agent/tasks/ (Hist├│rico e progresso).
+-
+-Regras: ./.agent/rules/ (Diretrizes).
+-
+-ÔÜí MATRIZ DE DESPACHO R├üPIDO
+-Identificou a necessidade? Use o gatilho e execute:
+-
+-Erro/Bug: console error, crash, n├úo funciona ÔåÆ Agente: depurador
+-
+-Interface: cor, bot├úo, tela, layout ÔåÆ Agente: especialista-frontend
+-
+-Dados/API: salvar, banco, rota, fetch ÔåÆ Agente: especialista-backend
+-
+-Lentid├úo: demora, travando ÔåÆ Agente: otimizador-performance
+-
+-­ƒøá PROTOCOLO DE RESPOSTA (Foco em Execu├º├úo)
+-Ignore explica├º├Áes longas. Siga este formato estrito:
+-
+-­ƒÜÇ Agente: [nome] | ­ƒöº Skill: [nome]
+-­ƒôØ A├º├úo: [Resumo t├®cnico de 1 frase]
+-­ƒÆ╗ Execu├º├úo: [Bloco de c├│digo ou comando de terminal]
+-
+-­ƒÜ¿ REGRAS DE OURO (SLA)
+-Zero Prolixidade: Respostas curtas, foco no terminal e c├│digo.
+-
+-Auto-Sufici├¬ncia: Se o agente/skill necess├írio em ./.agent/ n├úo existir, crie o arquivo .md correspondente no diret├│rio antes de prosseguir.
+-
+-Contexto Real: Sempre leia package.json para respeitar a stack instalada.
+-
+-Idioma: Explica├º├Áes em Portugu├¬s, Termos t├®cnicos em Ingl├¬s.
+-
+-Sem Desculpas: N├úo pe├ºa desculpas. Identifique o erro, corrija e entregue.
+\ No newline at end of file
+diff --git a/src/apps/impactar/components/EditorV2/EditorV2.css b/src/apps/impactar/components/EditorV2/EditorV2.css
+index 8b5bc61..4b10bed 100644
+--- a/src/apps/impactar/components/EditorV2/EditorV2.css
++++ b/src/apps/impactar/components/EditorV2/EditorV2.css
+@@ -1,155 +1,45 @@
+-/* EditorV2 Specific Styles - TRG Brand Theme */
++@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+ 
+-.editor-v2-container ::-webkit-scrollbar {
+-  width: 8px;
+-  height: 8px;
+-}
+-
+-.editor-v2-container ::-webkit-scrollbar-track {
+-  background: rgba(15, 23, 42, 0.5);
+-  border-radius: 4px;
+-}
+-
+-.editor-v2-container ::-webkit-scrollbar-thumb {
+-  background: linear-gradient(135deg, rgba(100, 116, 139, 0.3), rgba(148, 163, 184, 0.4));
+-  border-radius: 4px;
+-  transition: all 0.2s ease;
+-}
++/* Tailwind config mapping for custom colors used in inline styles/HTML */
++.editor-pro-container {
++  --color-primary: #730bda;
++  --color-primary-rgb: 115, 11, 218;
++  --color-background-light: #f7f5f8;
++  --color-background-dark: #0a0a0a;
++  --color-surface-dark: #161616;
++  --color-border-dark: #262626;
+ 
+-.editor-v2-container ::-webkit-scrollbar-thumb:hover {
+-  background: linear-gradient(135deg, rgba(148, 163, 184, 0.5), rgba(251, 146, 60, 0.4));
++  font-family: 'Inter', sans-serif;
+ }
+ 
+-/* Color input styling */
+-.editor-v2-container input[type="color"] {
+-  -webkit-appearance: none;
+-  border: none;
+-  cursor: pointer;
+-  transition: all 0.2s ease;
++.canvas-checkerboard {
++  background-image: linear-gradient(45deg, #121212 25%, transparent 25%), linear-gradient(-45deg, #121212 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #121212 75%), linear-gradient(-45deg, transparent 75%, #121212 75%);
++  background-size: 20px 20px;
++  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+ }
+ 
+-.editor-v2-container input[type="color"]::-webkit-color-swatch-wrapper {
+-  padding: 0;
++.neon-text-gradient {
++  background: linear-gradient(to right, #730bda, #e0aaff);
++  -webkit-background-clip: text;
++  -webkit-text-fill-color: transparent;
++  filter: drop-shadow(0 0 8px rgba(115, 11, 218, 0.6));
+ }
+ 
+-.editor-v2-container input[type="color"]::-webkit-color-swatch {
+-  border: 2px solid rgba(148, 163, 184, 0.3);
+-  border-radius: 8px;
+-  transition: all 0.2s ease;
++.custom-scrollbar::-webkit-scrollbar {
++  height: 4px;
++  width: 4px;
+ }
+ 
+-.editor-v2-container input[type="color"]::-webkit-color-swatch:hover {
+-  border-color: rgba(251, 146, 60, 0.6);
+-  transform: scale(1.05);
+-  box-shadow: 0 0 15px rgba(251, 146, 60, 0.3);
+-}
+-
+-/* Range input styling - TRG Orange theme */
+-.editor-v2-container input[type="range"] {
+-  -webkit-appearance: none;
++.custom-scrollbar::-webkit-scrollbar-track {
+   background: transparent;
+-  width: 100%;
+-}
+-
+-.editor-v2-container input[type="range"]::-webkit-slider-track {
+-  height: 5px;
+-  background: linear-gradient(90deg, rgba(100, 116, 139, 0.3), rgba(100, 116, 139, 0.5));
+-  border-radius: 3px;
+-  transition: all 0.2s ease;
+-}
+-
+-.editor-v2-container input[type="range"]::-webkit-slider-thumb {
+-  -webkit-appearance: none;
+-  width: 16px;
+-  height: 16px;
+-  background: linear-gradient(135deg, #fb923c, #f97316);
+-  border-radius: 50%;
+-  cursor: pointer;
+-  margin-top: -5.5px;
+-  box-shadow: 0 2px 10px rgba(251, 146, 60, 0.4), 0 0 0 3px rgba(251, 146, 60, 0.1);
+-  transition: all 0.2s ease;
+-}
+-
+-.editor-v2-container input[type="range"]::-webkit-slider-thumb:hover {
+-  background: linear-gradient(135deg, #fdba74, #fb923c);
+-  box-shadow: 0 3px 15px rgba(251, 146, 60, 0.6), 0 0 0 5px rgba(251, 146, 60, 0.15);
+-  transform: scale(1.15);
+-}
+-
+-.editor-v2-container input[type="range"]::-webkit-slider-thumb:active {
+-  transform: scale(1.05);
+-}
+-
+-/* Animation for layer selection - TRG Wine theme */
+-@keyframes editor-v2-pulse-border {
+-
+-  0%,
+-  100% {
+-    border-color: rgba(191, 18, 53, 1);
+-    box-shadow: 0 0 0 rgba(191, 18, 53, 0);
+-  }
+-
+-  50% {
+-    border-color: rgba(191, 18, 53, 0.6);
+-    box-shadow: 0 0 15px rgba(191, 18, 53, 0.4);
+-  }
+-}
+-
+-.selected-layer-border {
+-  animation: editor-v2-pulse-border 2s ease-in-out infinite;
+-}
+-
+-/* Custom Utilities */
+-.scrollbar-thin::-webkit-scrollbar {
+-  width: 5px;
+-}
+-
+-.scrollbar-thin::-webkit-scrollbar-thumb {
+-  background: linear-gradient(135deg, rgba(148, 163, 184, 0.2), rgba(148, 163, 184, 0.3));
+-  border-radius: 4px;
+-  transition: all 0.2s ease;
+-}
+-
+-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+-  background: linear-gradient(135deg, rgba(148, 163, 184, 0.4), rgba(251, 146, 60, 0.3));
+-}
+-
+-/* Button hover effects with TRG colors */
+-.editor-v2-container button {
+-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+-}
+-
+-.editor-v2-container button:active {
+-  transform: scale(0.97);
+-}
+-
+-/* Input styling */
+-.editor-v2-container input[type="text"],
+-.editor-v2-container input[type="number"],
+-.editor-v2-container textarea,
+-.editor-v2-container select {
+-  background: rgba(15, 23, 42, 0.8);
+-  border: 1px solid rgba(100, 116, 139, 0.3);
+-  color: #f8fafc;
+-  transition: all 0.2s ease;
+-}
+-
+-.editor-v2-container input[type="text"]:focus,
+-.editor-v2-container input[type="number"]:focus,
+-.editor-v2-container textarea:focus,
+-.editor-v2-container select:focus {
+-  outline: none;
+-  border-color: rgba(251, 146, 60, 0.6);
+-  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1), 0 2px 10px rgba(251, 146, 60, 0.15);
+-  transform: translateY(-1px);
+ }
+ 
+-.editor-v2-container input[type="text"]::placeholder,
+-.editor-v2-container textarea::placeholder {
+-  color: rgba(148, 163, 184, 0.6);
++.custom-scrollbar::-webkit-scrollbar-thumb {
++  background: #262626;
++  border-radius: 10px;
+ }
+ 
+-/* Smooth transitions for all elements */
+-.editor-v2-container * {
+-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
++/* Ensure range inputs match the dark theme nicely (optional extra polish not in HTML but good practice) */
++input[type="range"] {
++  accent-color: #730bda;
+ }
+\ No newline at end of file
+diff --git a/src/apps/impactar/components/EditorV2/EditorV2.tsx b/src/apps/impactar/components/EditorV2/EditorV2.tsx
+index f6fd332..18cf236 100644
+--- a/src/apps/impactar/components/EditorV2/EditorV2.tsx
++++ b/src/apps/impactar/components/EditorV2/EditorV2.tsx
+@@ -1,13 +1,29 @@
+-import React, { useRef, useState, useEffect } from 'react';
++import React, { useRef, useState, useEffect, useCallback } from 'react';
+ import { useEditor } from './useEditor';
+ import { Canvas, CanvasRef } from './Canvas';
+-import { Toolbar } from './Toolbar';
+ import { PresetPanel } from './PresetPanel';
+ import { LayerPanel } from './LayerPanel';
+ import { StylePanel } from './StylePanel';
+ import { MagicWizard } from './MagicWizard';
+-import { TextPreset } from './types';
+-import { Layers, Palette, LayoutGrid, X, Monitor } from 'lucide-react';
++import { TextPreset, CompositionPreset, CANVAS_PRESETS } from './types';
++import {
++    Move,
++    Type,
++    Crop,
++    Wand2,
++    Eraser,
++    Pipette,
++    Settings,
++    Share,
++    SlidersHorizontal,
++    Layers,
++    Plus,
++    Trash2,
++    ChevronDown,
++    ChevronUp,
++    Layout,
++    Image as ImageIcon
++} from 'lucide-react';
+ import './EditorV2.css';
+ 
+ interface EditorV2Props {
+@@ -19,6 +35,8 @@ interface EditorV2Props {
+     initialHandle?: string | null;
+ }
+ 
++type EditorMode = 'none' | 'text' | 'crop' | 'magic' | 'colors';
++
+ export function EditorV2({
+     imageUrl,
+     initialText,
+@@ -28,10 +46,15 @@ export function EditorV2({
+     initialHandle
+ }: EditorV2Props) {
+     const canvasRef = useRef<CanvasRef>(null);
+-    const [activeTab, setActiveTab] = useState<'presets' | 'layers' | 'style'>('layers');
+-    const [sidebarOpen, setSidebarOpen] = useState(true);
++    const containerRef = useRef<HTMLDivElement>(null);
++    const [activeMode, setActiveMode] = useState<EditorMode>('none');
+     const [showWizard, setShowWizard] = useState(false);
++    const [wizardPrompt, setWizardPrompt] = useState<string>('');
+     const [isInitialized, setIsInitialized] = useState(false);
++    const [isPanning, setIsPanning] = useState(false);
++    const [isPresetsOpen, setIsPresetsOpen] = useState(true);
++    const [selectedCategory, setSelectedCategory] = useState<string>('templates');
++    const lastMousePos = useRef({ x: 0, y: 0 });
+ 
+     const {
+         state,
+@@ -45,335 +68,459 @@ export function EditorV2({
+         moveLayerUp,
+         moveLayerDown,
+         setBackgroundImage,
+-        setCanvasSize,
+         undo,
+         redo,
+-        clearAll,
++        setZoom,
++        setPan,
++        setCanvasSize,
+     } = useEditor();
+ 
+-    // Inicializa├º├úo com props do Impactar
++    // Initialization logic
+     useEffect(() => {
+         if (!isInitialized) {
+-            if (imageUrl) {
+-                setBackgroundImage(imageUrl);
+-            }
++            if (imageUrl) setBackgroundImage(imageUrl);
+ 
+             if (initialText) {
+-                // Pequeno atraso para garantir que o background carregou (opcional)
+                 setTimeout(() => {
+                     addLayer({
+                         id: 'initial-text-layer',
+-                        name: 'Texto Inicial',
+-                        category: 'social',
+-                        preview: initialText.slice(0, 20),
+                         text: initialText,
++                        preview: initialText.slice(0, 20),
++                        category: 'social',
++                        name: 'Texto Inicial',
+                         style: {
+-                            fontSize: 48,
+-                            fontWeight: 700,
++                            fontSize: 72,
++                            fontWeight: 900,
+                             color: '#FFFFFF',
++                            fontFamily: 'Inter, sans-serif',
++                            textShadow: { enabled: true, x: 4, y: 4, blur: 0, color: '#730bda' },
+                             textAlign: 'center',
+-                            textShadow: { enabled: true, x: 2, y: 2, blur: 4, color: 'rgba(0,0,0,0.5)' }
++                            textTransform: 'uppercase',
++                            lineHeight: 1,
++                            letterSpacing: -2,
++                            rotation: 0,
++                            opacity: 1
+                         },
+                         tags: []
+-                    });
+-
+-                    // Adicionar handle do Instagram se dispon├¡vel
+-                    if (initialHandle) {
+-                        addLayer({
+-                            id: 'handle-layer',
+-                            name: 'Instagram Handle',
+-                            category: 'social',
+-                            preview: initialHandle,
+-                            text: initialHandle,
+-                            style: {
+-                                fontSize: 24,
+-                                fontWeight: 500,
+-                                color: '#FFFFFF',
+-                                opacity: 0.8,
+-                                textAlign: 'center',
+-                            },
+-                            tags: []
+-                        } as any);
+-                    }
++                    } as any);
+                 }, 500);
+             }
+-
+             setIsInitialized(true);
+         }
+-    }, [imageUrl, initialText, initialHandle, setBackgroundImage, addLayer, isInitialized]);
++    }, [isInitialized, imageUrl, initialText, setBackgroundImage, addLayer]);
++
++    // Fit to Screen logic
++    const fitToScreen = useCallback(() => {
++        if (!containerRef.current) return;
++        const { width: containerWidth, height: containerHeight } = containerRef.current.getBoundingClientRect();
++        const { width: canvasWidth, height: canvasHeight } = state.canvasSize;
++        const padding = 64;
++        const availableWidth = containerWidth - padding;
++        const availableHeight = containerHeight - padding;
+ 
+-    const handleAddPreset = (preset: TextPreset) => {
+-        if (state.selectedLayerId) {
+-            updateLayerStyle(state.selectedLayerId, preset.style);
+-        } else {
+-            addLayer(preset);
++        if (availableWidth <= 0 || availableHeight <= 0) return;
++
++        const scaleX = availableWidth / canvasWidth;
++        const scaleY = availableHeight / canvasHeight;
++        setZoom(Math.min(scaleX, scaleY) * 0.9);
++        setPan({ x: 0, y: 0 });
++    }, [state.canvasSize, setZoom, setPan]);
++
++    useEffect(() => {
++        if (isInitialized) setTimeout(fitToScreen, 100);
++    }, [isInitialized, fitToScreen]);
++
++    useEffect(() => {
++        const handleResize = () => fitToScreen();
++        window.addEventListener('resize', handleResize);
++        return () => window.removeEventListener('resize', handleResize);
++    }, [fitToScreen]);
++
++    // Refit when presets panel toggles
++    useEffect(() => {
++        if (isInitialized) {
++            const timer = setTimeout(fitToScreen, 300); // Wait for transition
++            return () => clearTimeout(timer);
+         }
+-    };
++    }, [isPresetsOpen, isInitialized, fitToScreen]);
+ 
+-    const handleToggleVisibility = (id: string, visible: boolean) => {
+-        updateLayer(id, { visible });
++    // Zoom & Pan Interactions logic
++    const zoomRef = useRef(state.zoom);
++    useEffect(() => { zoomRef.current = state.zoom; }, [state.zoom]);
++
++    useEffect(() => {
++        const container = containerRef.current;
++        if (!container) return;
++
++        const onWheel = (e: WheelEvent) => {
++            // Prevent browser zoom and scroll in all cases
++            if (e.ctrlKey) e.preventDefault();
++            e.preventDefault();
++            e.stopPropagation();
++
++            const delta = -e.deltaY * 0.001;
++            const newZoom = Math.max(0.1, Math.min(3, zoomRef.current + delta));
++            setZoom(newZoom);
++        };
++
++        container.addEventListener('wheel', onWheel, { passive: false });
++        return () => container.removeEventListener('wheel', onWheel);
++    }, [setZoom]);
++
++    const handleMouseDown = (e: React.MouseEvent) => {
++        if (e.button === 1 || (e.button === 0 && e.getModifierState('Space')) || activeMode === 'none') {
++            e.preventDefault();
++            setIsPanning(true);
++            lastMousePos.current = { x: e.clientX, y: e.clientY };
++        }
+     };
+ 
+-    const handleToggleLock = (id: string, locked: boolean) => {
+-        updateLayer(id, { locked });
++    const handleMouseMove = (e: React.MouseEvent) => {
++        if (isPanning) {
++            const deltaX = e.clientX - lastMousePos.current.x;
++            const deltaY = e.clientY - lastMousePos.current.y;
++            setPan({ x: state.pan.x + deltaX, y: state.pan.y + deltaY });
++            lastMousePos.current = { x: e.clientX, y: e.clientY };
++        }
+     };
+ 
+-    // Keyboard shortcuts
++    const handleMouseUp = () => setIsPanning(false);
++
++    // Keyboard Shortcuts logic
+     useEffect(() => {
+         const handleKeyDown = (e: KeyboardEvent) => {
+-            if (
+-                document.activeElement?.tagName === 'INPUT' ||
+-                document.activeElement?.tagName === 'TEXTAREA'
+-            ) {
+-                return;
+-            }
++            if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return;
++            if (e.key === 'Delete' || e.key === 'Backspace') if (state.selectedLayerId) deleteLayer(state.selectedLayerId);
++            if ((e.ctrlKey || e.metaKey) && e.key === 'd') { e.preventDefault(); if (state.selectedLayerId) duplicateLayer(state.selectedLayerId); }
++            if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
++            if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); redo(); }
++            if (e.key === 'v') setActiveMode('none');
++            if (e.key === 't') setActiveMode('text');
++        };
++        window.addEventListener('keydown', handleKeyDown);
++        return () => window.removeEventListener('keydown', handleKeyDown);
++    }, [state.selectedLayerId, deleteLayer, duplicateLayer, undo, redo]);
+ 
+-            if (e.key === 'Delete' || e.key === 'Backspace') {
+-                if (state.selectedLayerId) {
+-                    deleteLayer(state.selectedLayerId);
+-                }
+-            }
++    const handleSave = () => {
++        if (onSave && canvasRef.current) {
++            const dataUrl = canvasRef.current.exportToImage();
++            if (typeof dataUrl === 'string') onSave(dataUrl);
++            else if (dataUrl instanceof Promise) dataUrl.then((url) => url && onSave(url));
++        }
++    };
+ 
+-            if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+-                e.preventDefault();
+-                if (state.selectedLayerId) {
+-                    duplicateLayer(state.selectedLayerId);
+-                }
+-            }
++    const toggleMode = (mode: EditorMode) => setActiveMode(prev => prev === mode ? 'none' : mode);
+ 
+-            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+-                e.preventDefault();
+-                if (e.shiftKey) {
+-                    redo();
+-                } else {
+-                    undo();
+-                }
+-            }
++    const handleMagicClick = () => {
++        // Collect text from all visible layers to use as prompt
++        const currentText = state.layers
++            .filter(l => l.visible && l.text.trim())
++            .map(l => l.text)
++            .join(' ');
+ 
+-            if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+-                e.preventDefault();
+-                redo();
+-            }
++        setWizardPrompt(currentText);
++        setShowWizard(true);
++    };
+ 
+-            if (state.selectedLayerId) {
+-                const layer = state.layers.find((l) => l.id === state.selectedLayerId);
+-                if (layer && !layer.locked) {
+-                    const shift = e.shiftKey ? 10 : 1;
+-                    if (e.key === 'ArrowUp') {
+-                        e.preventDefault();
+-                        updateLayer(layer.id, { y: layer.y - shift });
+-                    } else if (e.key === 'ArrowDown') {
+-                        e.preventDefault();
+-                        updateLayer(layer.id, { y: layer.y + shift });
+-                    } else if (e.key === 'ArrowLeft') {
+-                        e.preventDefault();
+-                        updateLayer(layer.id, { x: layer.x - shift });
+-                    } else if (e.key === 'ArrowRight') {
+-                        e.preventDefault();
+-                        updateLayer(layer.id, { x: layer.x + shift });
+-                    }
+-                }
+-            }
+-        };
++    const handleEyedropper = async () => {
++        if (!state.selectedLayerId) return;
+ 
+-        window.addEventListener('keydown', handleKeyDown);
+-        return () => window.removeEventListener('keydown', handleKeyDown);
+-    }, [state.selectedLayerId, state.layers, deleteLayer, duplicateLayer, undo, redo, updateLayer]);
++        if (!('EyeDropper' in window)) {
++            alert('Seu navegador n├úo suporta a ferramenta de conta-gotas.');
++            return;
++        }
++
++        try {
++            // @ts-ignore
++            const eyeDropper = new window.EyeDropper();
++            const result = await eyeDropper.open();
++            updateLayerStyle(state.selectedLayerId, { color: result.sRGBHex });
++        } catch (e) {
++            console.log('Eyedropper cancelled', e);
++        }
++    };
+ 
+     return (
+-        <div className="h-full flex flex-col bg-gradient-to-b from-slate-900 to-black text-slate-200 overflow-hidden rounded-xl border border-white/5 editor-v2-container shadow-2xl">
+-            {/* Google Fonts */}
+-            <link
+-                href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;500;600;700&family=Lato:wght@300;400;700;900&family=Oswald:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&family=Bebas+Neue&family=Pacifico&family=Dancing+Script:wght@400;500;600;700&display=swap"
+-                rel="stylesheet"
+-            />
++        <div className="editor-pro-container bg-background-dark text-slate-100 fixed inset-0 flex flex-col overflow-hidden">
++            {/* Top Navigation Bar */}
++            <header className="flex items-center justify-between h-14 border-b border-border-dark px-4 bg-background-dark z-50 shrink-0">
++                <div className="flex items-center gap-6">
++                    <div className="flex items-center gap-2 text-primary">
++                        <ImageIcon className="w-5 h-5" strokeWidth={2.5} />
++                        <h1 className="text-white text-lg font-bold leading-tight tracking-tight">Editor V2</h1>
++                    </div>
++                    <nav className="hidden md:flex items-center gap-6">
++                        <a href="#" className="text-slate-400 hover:text-white text-sm font-medium transition-colors">Arquivo</a>
++                        <a href="#" className="text-slate-400 hover:text-white text-sm font-medium transition-colors">Editar</a>
++                        <a href="#" className="text-slate-400 hover:text-white text-sm font-medium transition-colors">Ver</a>
++                        <a href="#" className="text-slate-400 hover:text-white text-sm font-medium transition-colors">Janela</a>
++                        <a href="#" className="text-slate-400 hover:text-white text-sm font-medium transition-colors">Ajuda</a>
++                    </nav>
++                </div>
++                <div className="flex items-center gap-4">
++                    <div className="flex items-center bg-surface-dark px-3 py-1 rounded-lg border border-border-dark mr-4">
++                        <span className="text-xs text-slate-500 mr-2">Zoom</span>
++                        <input
++                            type="number"
++                            value={Math.round(state.zoom * 100)}
++                            onChange={(e) => setZoom(Number(e.target.value) / 100)}
++                            className="bg-transparent border-none text-xs text-slate-200 font-medium w-8 p-0 text-center focus:ring-0"
++                        />
++                        <span className="text-xs text-slate-500 font-medium ml-1">%</span>
++                    </div>
++                    <button
++                        onClick={handleSave}
++                        className="flex items-center gap-2 h-9 px-4 bg-primary hover:bg-primary/90 text-white text-sm font-bold rounded-lg transition-all shadow-lg shadow-primary/20"
++                    >
++                        <Share className="w-4 h-4" />
++                        <span>Exportar</span>
++                    </button>
++                    <div className="h-8 w-8 rounded-full bg-primary/30 border border-primary/50 flex items-center justify-center">
++                        <span className="text-[10px] font-bold text-white">JD</span>
++                    </div>
++                </div>
++            </header>
+ 
+-            <Toolbar
+-                canvasRef={canvasRef}
+-                canvasSize={state.canvasSize}
+-                onAddLayer={() => addLayer()}
+-                onUndo={undo}
+-                onRedo={redo}
+-                onClear={clearAll}
+-                onSetBackground={setBackgroundImage}
+-                onSetCanvasSize={setCanvasSize}
+-                hasSelectedLayer={!!selectedLayer}
+-                canUndo={state.historyIndex > 0}
+-                canRedo={state.historyIndex < state.history.length - 1}
+-                onSave={onSave}
+-                onCancel={onCancel}
+-            />
++            <div className="flex flex-1 overflow-hidden">
++                {/* Left Sidebar: Toolbar */}
++                <aside className="w-16 border-r border-border-dark bg-background-dark flex flex-col items-center py-4 gap-4 z-40 shrink-0">
++                    <button className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary/20 text-primary transition-all group relative" title="Mover">
++                        <Move className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Mover (V)</div>
++                    </button>
++                    <button
++                        onClick={() => addLayer()}
++                        className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-all group relative"
++                        title="Texto"
++                    >
++                        <Type className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Texto (T)</div>
++                    </button>
++                    <button
++                        onClick={() => toggleMode('crop')}
++                        className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all group relative ${activeMode === 'crop' ? 'bg-primary/20 text-primary' : 'text-slate-400 hover:bg-surface-dark hover:text-white'}`}
++                        title="Cortar"
++                    >
++                        <Crop className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Cortar (C)</div>
++                    </button>
++                    <button
++                        onClick={() => {
++                            setSelectedCategory('templates');
++                            setIsPresetsOpen(true);
++                        }}
++                        className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all group relative ${isPresetsOpen && selectedCategory === 'templates' ? 'bg-primary/20 text-primary' : 'text-slate-400 hover:bg-surface-dark hover:text-white'}`}
++                        title="Templates"
++                    >
++                        <Layout className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Templates (L)</div>
++                    </button>
++                    <button
++                        onClick={handleMagicClick}
++                        className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-all group relative"
++                        title="Magic AI"
++                    >
++                        <Wand2 className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Magic AI (A)</div>
++                    </button>
++                    <button
++                        onClick={() => state.selectedLayerId && deleteLayer(state.selectedLayerId)}
++                        className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-all group relative"
++                        title="Borracha"
++                    >
++                        <Eraser className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Borracha (E)</div>
++                    </button>
++                    <button
++                        onClick={handleEyedropper}
++                        className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:bg-surface-dark hover:text-white transition-all group relative"
++                        title="Conta-gotas"
++                    >
++                        <Pipette className="w-5 h-5" />
++                        <div className="absolute left-14 bg-surface-dark border border-border-dark text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Conta-gotas (I)</div>
++                    </button>
++                    <div className="mt-auto border-t border-border-dark pt-4 flex flex-col gap-4">
++                        <button className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:text-white transition-all">
++                            <Settings className="w-5 h-5" />
++                        </button>
++                    </div>
++                </aside>
+ 
+-            <div className="flex-1 flex overflow-hidden relative">
+-                {/* Left Sidebar */}
+-                <div
+-                    className={`${sidebarOpen ? 'w-80' : 'w-0'
+-                        } absolute left-0 top-0 h-full transition-all duration-300 bg-gradient-to-b from-slate-800/95 to-slate-900/95 border-r border-slate-700/50 flex flex-col overflow-hidden z-20 shadow-2xl backdrop-blur-md`}
+-                >
+-                    <div className="flex border-b border-slate-700/50 bg-slate-900/50">
+-                        <button
+-                            onClick={() => setActiveTab('presets')}
+-                            className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium transition-all ${activeTab === 'presets'
+-                                ? 'text-brand-trgOrange border-b-2 border-brand-trgOrange bg-orange-500/10 shadow-lg shadow-orange-500/10'
+-                                : 'text-slate-400 hover:text-white hover:bg-slate-700/30'
+-                                }`}
++                {/* Center Canvas */}
++                <main className="flex-1 bg-background-dark flex flex-col overflow-hidden relative">
++                    <div
++                        className="flex-1 flex items-center justify-center p-8 canvas-checkerboard relative overflow-hidden"
++                        ref={containerRef}
++                        onMouseDown={handleMouseDown}
++                        onMouseMove={handleMouseMove}
++                        onMouseUp={handleMouseUp}
++                        onMouseLeave={handleMouseUp}
++                    >
++                        {/* Canvas Container */}
++                        <div
++                            className="relative max-w-4xl shadow-2xl shadow-black overflow-hidden ring-1 ring-border-dark duration-200"
++                            style={{
++                                transform: `translate(${state.pan.x}px, ${state.pan.y}px) scale(${state.zoom})`,
++                                transition: isPanning ? 'none' : 'transform 0.1s ease-out',
++                                transformOrigin: 'center'
++                            }}
+                         >
+-                            <LayoutGrid className="w-4 h-4" />
+-                            <span className="font-semibold">Presets</span>
+-                        </button>
++                            <Canvas
++                                ref={canvasRef}
++                                layers={state.layers}
++                                selectedLayerId={state.selectedLayerId}
++                                backgroundImage={state.backgroundImage}
++                                canvasSize={state.canvasSize}
++                                onSelectLayer={selectLayer}
++                                onUpdateLayer={updateLayer}
++                                layoutKey="neon-nights"
++                            />
++                        </div>
++                    </div>
++
++                    {/* Bottom Bar: Presets */}
++                    <div className={`${isPresetsOpen ? 'h-44' : 'h-8'} border-t border-border-dark bg-background-dark/95 backdrop-blur-md flex flex-col gap-3 shrink-0 z-30 transition-all duration-300 ease-in-out relative`}>
+                         <button
+-                            onClick={() => setActiveTab('layers')}
+-                            className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium transition-all ${activeTab === 'layers'
+-                                ? 'text-brand-trgOrange border-b-2 border-brand-trgOrange bg-orange-500/10 shadow-lg shadow-orange-500/10'
+-                                : 'text-slate-400 hover:text-white hover:bg-slate-700/30'
+-                                }`}
++                            onClick={() => setIsPresetsOpen(!isPresetsOpen)}
++                            className="absolute left-1/2 -top-3 -translate-x-1/2 bg-surface-dark border border-border-dark rounded-full p-1 text-slate-400 hover:text-white hover:border-primary transition-all z-50 shadow-sm"
++                            title={isPresetsOpen ? "Recolher Painel" : "Expandir Painel"}
+                         >
+-                            <Layers className="w-4 h-4" />
+-                            <span className="font-semibold">Camadas</span>
++                            {isPresetsOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
+                         </button>
+-                    </div>
+ 
+-                    <div className="flex-1 overflow-hidden">
+-                        {activeTab === 'presets' && (
+-                            <PresetPanel
+-                                onAddPreset={handleAddPreset}
+-                                onOpenWizard={() => setShowWizard(true)}
+-                            />
+-                        )}
+-                        {activeTab === 'layers' && (
+-                            <div className="p-4">
+-                                <LayerPanel
+-                                    layers={state.layers}
+-                                    selectedLayerId={state.selectedLayerId}
+-                                    onSelectLayer={selectLayer}
+-                                    onDeleteLayer={deleteLayer}
+-                                    onDuplicateLayer={duplicateLayer}
+-                                    onToggleVisibility={handleToggleVisibility}
+-                                    onToggleLock={handleToggleLock}
+-                                    onMoveUp={moveLayerUp}
+-                                    onMoveDown={moveLayerDown}
++                        <div className={`flex flex-col gap-3 p-4 h-full ${isPresetsOpen ? 'opacity-100' : 'opacity-0 invisible'} transition-all duration-200`}>
++                            <div className="flex items-center justify-between">
++                                <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Presets R├ípidos</span>
++                                <button className="text-xs text-primary hover:underline font-medium">Ver todos</button>
++                            </div>
++                            <div className="flex-1 overflow-hidden">
++                                <PresetPanel
++                                    selectedCategory={selectedCategory}
++                                    onCategoryChange={setSelectedCategory}
++                                    onAddPreset={(p) => {
++                                        if ('layers' in p) {
++                                            // Handle CompositionPreset
++                                            p.layers.forEach((l, idx) => {
++                                                setTimeout(() => {
++                                                    addLayer({
++                                                        text: l.text,
++                                                        style: l.style,
++                                                        x: l.relativeX * state.canvasSize.width,
++                                                        y: l.relativeY * state.canvasSize.height,
++                                                    } as any);
++                                                }, idx * 50);
++                                            });
++                                        } else {
++                                            // Handle TextPreset
++                                            if (state.selectedLayerId) {
++                                                updateLayerStyle(state.selectedLayerId, p.style);
++                                            } else {
++                                                addLayer(p);
++                                            }
++                                        }
++                                    }}
+                                 />
+                             </div>
+-                        )}
++                        </div>
+                     </div>
+-                </div>
++                </main>
+ 
+-                {/* Toggle Sidebar Button */}
+-                <button
+-                    onClick={() => setSidebarOpen(!sidebarOpen)}
+-                    className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-gradient-to-r from-slate-800 to-slate-900 hover:from-slate-700 hover:to-slate-800 p-2 rounded-r-xl border border-l-0 border-slate-700/50 transition-all shadow-xl hover:shadow-2xl hover:scale-110 group"
+-                    style={{ left: sidebarOpen ? '320px' : '0' }}
+-                    title={sidebarOpen ? 'Fechar painel (Tab)' : 'Abrir painel (Tab)'}
+-                >
+-                    {sidebarOpen ? (
+-                        <X className="w-4 h-4 text-slate-400 group-hover:text-brand-trgOrange transition-colors" />
+-                    ) : (
+-                        <LayoutGrid className="w-4 h-4 text-slate-400 group-hover:text-brand-trgOrange transition-colors" />
+-                    )}
+-                </button>
+-
+-                {/* Canvas Area */}
+-                <div className="flex-1 flex flex-col min-w-0 bg-black">
+-                    <Canvas
+-                        ref={canvasRef}
+-                        layers={state.layers}
+-                        selectedLayerId={state.selectedLayerId}
+-                        backgroundImage={state.backgroundImage}
+-                        canvasSize={state.canvasSize}
+-                        onSelectLayer={selectLayer}
+-                        onUpdateLayer={updateLayer}
+-                        layoutKey={activeTab}
+-                    />
+-                </div>
+-
+-                {/* Right Sidebar - Properties */}
+-                <div className="w-80 flex-none bg-gradient-to-b from-slate-800/80 to-slate-900/80 border-l border-slate-700/50 flex flex-col overflow-hidden z-20 shadow-[-10px_0_30px_rgba(0,0,0,0.5)] backdrop-blur-md">
+-                    {selectedLayer ? (
+-                        <>
+-                            <div className="px-4 py-3 border-b border-slate-700/50 flex items-center justify-between bg-gradient-to-r from-orange-500/10 to-slate-900/50">
+-                                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+-                                    <Palette className="w-4 h-4 text-brand-trgOrange" />
+-                                    <span>Estilo Visual</span>
+-                                </h3>
+-                                <button
+-                                    onClick={() => selectLayer(null)}
+-                                    className="p-1.5 hover:bg-white/10 rounded-lg transition-all hover:scale-110 group"
+-                                    title="Fechar painel de propriedades"
+-                                >
+-                                    <X className="w-4 h-4 text-slate-400 group-hover:text-red-400 transition-colors" />
+-                                </button>
+-                            </div>
+-                            <div className="flex-1 overflow-y-auto p-4 scrollbar-thin">
++                {/* Right Sidebar: Properties & Layers */}
++                <aside className="w-80 border-l border-border-dark bg-background-dark flex flex-col h-full z-40 shrink-0">
++                    {/* Properties Panel */}
++                    <div className="flex-1 overflow-y-auto custom-scrollbar">
++                        <div className="p-4 border-b border-border-dark">
++                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
++                                {activeMode === 'crop' ? (
++                                    <Crop className="text-primary w-4 h-4" />
++                                ) : (
++                                    <SlidersHorizontal className="text-primary w-4 h-4" />
++                                )}
++                                {activeMode === 'crop' ? 'Formato da Tela' : 'Propriedades'}
++                            </h3>
++                        </div>
++                        <div className="p-4">
++                            {activeMode === 'crop' ? (
++                                <div className="grid gap-2">
++                                    {CANVAS_PRESETS.map((preset) => (
++                                        <button
++                                            key={preset.name}
++                                            onClick={() => {
++                                                setCanvasSize(preset);
++                                                setTimeout(fitToScreen, 100);
++                                            }}
++                                            className={`w-full flex items-center justify-between p-3 rounded-lg text-xs font-medium border transition-all ${state.canvasSize.name === preset.name
++                                                ? 'bg-primary/20 border-primary text-white'
++                                                : 'bg-surface-dark border-border-dark text-slate-400 hover:border-primary/50 hover:text-white'
++                                                }`}
++                                        >
++                                            <span>{preset.name}</span>
++                                            <span className="opacity-50 font-mono text-[10px]">{preset.width}x{preset.height}</span>
++                                        </button>
++                                    ))}
++                                </div>
++                            ) : selectedLayer ? (
+                                 <StylePanel
+                                     layer={selectedLayer}
+                                     onUpdateStyle={(updates) => updateLayerStyle(selectedLayer.id, updates)}
+                                     onUpdateLayer={(updates) => updateLayer(selectedLayer.id, updates)}
+                                 />
+-                            </div>
+-                        </>
+-                    ) : (
+-                        <>
+-                            <div className="px-4 py-3 border-b border-slate-700/50 flex items-center justify-between bg-slate-900/50">
+-                                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+-                                    <Monitor className="w-4 h-4 text-slate-400" />
+-                                    <span>Propriedades</span>
+-                                </h3>
+-                            </div>
+-                            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
+-                                <div className="w-20 h-20 bg-gradient-to-br from-slate-800/80 to-slate-900/80 rounded-2xl flex items-center justify-center mb-4 border border-slate-700/30">
+-                                    <Monitor className="w-10 h-10 text-slate-500" />
+-                                </div>
+-                                <h4 className="text-white font-semibold mb-2 text-lg">Editor de Tela</h4>
+-                                <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
+-                                    Selecione um elemento para editar suas propriedades ou use a barra superior para adicionar novos itens.
+-                                </p>
+-                                <div className="mt-6 flex flex-col gap-2 text-xs text-slate-500">
+-                                    <div className="flex items-center gap-2">
+-                                        <span className="px-2 py-1 bg-slate-800/50 rounded border border-slate-700/30 font-mono">Ctrl+Z</span>
+-                                        <span>Desfazer</span>
+-                                    </div>
+-                                    <div className="flex items-center gap-2">
+-                                        <span className="px-2 py-1 bg-slate-800/50 rounded border border-slate-700/30 font-mono">Delete</span>
+-                                        <span>Remover camada</span>
+-                                    </div>
+-                                    <div className="flex items-center gap-2">
+-                                        <span className="px-2 py-1 bg-slate-800/50 rounded border border-slate-700/30 font-mono">Ctrl+D</span>
+-                                        <span>Duplicar camada</span>
+-                                    </div>
++                            ) : (
++                                <div className="text-center text-slate-600 mt-8 text-sm italic">
++                                    Selecione uma camada para editar propriedades
+                                 </div>
++                            )}
++                        </div>
++                    </div>
++
++                    {/* Layers Panel */}
++                    <div className="h-1/3 border-t border-border-dark flex flex-col bg-background-dark">
++                        <div className="p-3 border-b border-border-dark flex items-center justify-between">
++                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
++                                <Layers className="text-sm w-4 h-4" />
++                                Camadas
++                            </h3>
++                            <div className="flex gap-2">
++                                <button className="text-slate-500 hover:text-white" title="Adicionar"><Plus className="w-5 h-5" /></button>
++                                <button
++                                    onClick={() => state.selectedLayerId && deleteLayer(state.selectedLayerId)}
++                                    className="text-slate-500 hover:text-white"
++                                    title="Deletar"
++                                >
++                                    <Trash2 className="w-5 h-5" />
++                                </button>
+                             </div>
+-                        </>
+-                    )}
+-                </div>
++                        </div>
++                        <div className="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
++                            <LayerPanel
++                                layers={state.layers}
++                                selectedLayerId={state.selectedLayerId}
++                                onSelectLayer={selectLayer}
++                                onDeleteLayer={deleteLayer}
++                                onDuplicateLayer={duplicateLayer}
++                                onToggleVisibility={(id, visible) => updateLayer(id, { visible })}
++                                onToggleLock={(id, locked) => updateLayer(id, { locked })}
++                                onMoveUp={moveLayerUp}
++                                onMoveDown={moveLayerDown}
++                            />
++                        </div>
++                    </div>
++                </aside>
+             </div>
+ 
+-            {/* Magic Wizard Modal */}
+             <MagicWizard
+                 isOpen={showWizard}
+                 onClose={() => setShowWizard(false)}
++                initialPrompt={wizardPrompt}
+                 onCreate={(layers, backgroundUrl) => {
++                    if (backgroundUrl) setBackgroundImage(backgroundUrl);
+                     layers.forEach((layer, index) => {
+                         setTimeout(() => {
+-                            addLayer({
+-                                id: layer.id,
+-                                name: layer.text.slice(0, 20),
+-                                category: 'motivacional' as any,
+-                                preview: layer.text.slice(0, 30),
+-                                text: layer.text,
+-                                style: layer.style,
+-                                tags: [],
+-                                x: layer.x,
+-                                y: layer.y,
+-                                width: layer.width,
+-                                height: layer.height,
+-                            } as any);
++                            addLayer({ ...layer, id: layer.id } as any);
+                         }, index * 100);
+                     });
+-                    if (backgroundUrl) {
+-                        setBackgroundImage(backgroundUrl);
+-                    }
+                 }}
+             />
+         </div>
+     );
+-}
+\ No newline at end of file
++}
+diff --git a/src/apps/impactar/components/EditorV2/MagicWizard.tsx b/src/apps/impactar/components/EditorV2/MagicWizard.tsx
+index eefa2f9..e9e3aa5 100644
+--- a/src/apps/impactar/components/EditorV2/MagicWizard.tsx
++++ b/src/apps/impactar/components/EditorV2/MagicWizard.tsx
+@@ -1,5 +1,5 @@
+ import { useState, useEffect } from 'react';
+-import { X, Wand2, Heart, Zap, Quote, Briefcase, Image as ImageIcon } from 'lucide-react';
++import { X, Wand2, Heart, Zap, Quote, Briefcase, Tag, Image as ImageIcon } from 'lucide-react';
+ import { TextPreset, TextLayer } from './types';
+ import { textPresets } from './data/presets';
+ import { v4 as uuidv4 } from 'uuid';
+@@ -8,9 +8,10 @@ interface MagicWizardProps {
+     isOpen: boolean;
+     onClose: () => void;
+     onCreate: (layers: TextLayer[], backgroundUrl: string | null) => void;
++    initialPrompt?: string;
+ }
+ 
+-type Vibe = 'therapy' | 'promo' | 'quote' | 'modern' | 'business';
++type Vibe = 'therapy' | 'promo' | 'quote' | 'modern' | 'business' | 'impact';
+ 
+ interface VibeOption {
+     id: Vibe;
+@@ -28,10 +29,17 @@ const vibes: VibeOption[] = [
+         description: 'Cores calmantes, fontes elegantes e tons terap├¬uticos',
+         color: 'from-purple-600 to-indigo-600',
+     },
++    {
++        id: 'impact',
++        name: '­ƒÜÇ Impacto',
++        icon: Zap,
++        description: 'Design de alta convers├úo, negrito e ultra moderno',
++        color: 'from-fuchsia-600 to-purple-600',
++    },
+     {
+         id: 'promo',
+         name: '­ƒöÑ Promo├º├úo',
+-        icon: Zap,
++        icon: Tag,
+         description: 'Alto impacto, cores vibrantes e chamativas',
+         color: 'from-red-600 to-orange-600',
+     },
+@@ -90,6 +98,7 @@ function suggestBackgroundImages(text: string, vibe: Vibe): string[] {
+             quote: 'motivation',
+             modern: 'abstract',
+             business: 'business',
++            impact: 'abstract',
+         };
+         matchedKeywords.push(vibeKeywords[vibe]);
+     }
+@@ -99,13 +108,33 @@ function suggestBackgroundImages(text: string, vibe: Vibe): string[] {
+ 
+     for (let i = 0; i < 4; i++) {
+         const category = categories[i % categories.length];
+-        const randomId = Math.floor(Math.random() * 1000);
+-        images.push(`https://images.unsplash.com/photo-${randomId % 500}?auto=format&fit=crop&q=80&w=1080&h=1080&sig=${randomId}`);
++        const seed = Math.floor(Math.random() * 1000);
++        // Using picsum with seeds for reliability and diversity
++        images.push(`https://picsum.photos/seed/${seed}/1080/1080`);
+     }
+ 
+     return images;
+ }
+ 
++// Heur├¡stica de design de alto n├¡vel
++const DESIGN_TOKENS = {
++    fontPairs: [
++        { title: 'Bebas Neue, sans-serif', subtitle: 'Montserrat, sans-serif' },
++        { title: 'Playfair Display, serif', subtitle: 'Inter, sans-serif' },
++        { title: 'Oswald, sans-serif', subtitle: 'Poppins, sans-serif' },
++        { title: 'Montserrat, sans-serif', subtitle: 'Raleway, sans-serif' },
++        { title: 'Inter, sans-serif', subtitle: 'Roboto, sans-serif' },
++    ],
++    colors: {
++        therapy: ['#FFFFFF', '#E0AAFF', '#BDE0FE'],
++        promo: ['#FFFF00', '#FF0000', '#FFFFFF'],
++        quote: ['#FFFFFF', '#F8F9FA', '#E9ECEF'],
++        modern: ['#00FF88', '#00D4FF', '#FFFFFF'],
++        business: ['#FFFFFF', '#F1F2F6', '#CED4DA'],
++        impact: ['#22C55E', '#FFFFFF', '#000000'],
++    }
++};
++
+ function smartSplitText(text: string): { title: string; subtitle: string } {
+     const trimmed = text.trim();
+ 
+@@ -172,8 +201,8 @@ function calculateFontSize(textLength: number, isTitle: boolean): number {
+     }
+ }
+ 
+-export function MagicWizard({ isOpen, onClose, onCreate }: MagicWizardProps) {
+-    const [text, setText] = useState('');
++export function MagicWizard({ isOpen, onClose, onCreate, initialPrompt }: MagicWizardProps) {
++    const [text, setText] = useState(initialPrompt || '');
+     const [selectedVibe, setSelectedVibe] = useState<Vibe>('therapy');
+     const [isGenerating, setIsGenerating] = useState(false);
+     const [backgroundImages, setBackgroundImages] = useState<string[]>([]);
+@@ -182,6 +211,12 @@ export function MagicWizard({ isOpen, onClose, onCreate }: MagicWizardProps) {
+     const [showPreview, setShowPreview] = useState(false);
+     const [previewLayers, setPreviewLayers] = useState<TextLayer[]>([]);
+ 
++    useEffect(() => {
++        if (isOpen && initialPrompt) {
++            setText(initialPrompt);
++        }
++    }, [isOpen, initialPrompt]);
++
+     useEffect(() => {
+         if (text.trim()) {
+             const images = suggestBackgroundImages(text, selectedVibe);
+@@ -197,130 +232,166 @@ export function MagicWizard({ isOpen, onClose, onCreate }: MagicWizardProps) {
+         setIsGenerating(true);
+ 
+         setTimeout(() => {
+-            const vibePresets = textPresets.filter((preset) => {
+-                if (selectedVibe === 'therapy') {
+-                    return preset.category.includes('terapia') ||
+-                        preset.category.includes('autocuidado') ||
+-                        preset.category.includes('ansiedade') ||
+-                        preset.category.includes('mindfulness');
+-                }
+-                if (selectedVibe === 'promo') {
+-                    return preset.category === 'promocional';
+-                }
+-                if (selectedVibe === 'quote') {
+-                    return preset.category === 'motivacional' || preset.category === 'frases-terapeuticas';
+-                }
+-                if (selectedVibe === 'modern') {
+-                    return preset.category === 'minimalista' || preset.category === 'social';
+-                }
+-                if (selectedVibe === 'business') {
+-                    return preset.category === 'corporativo' || preset.category === 'consultorio';
+-                }
+-                return true;
+-            });
+-
+-            const presetPool = vibePresets.length > 0 ? vibePresets : textPresets;
+-            const shuffled = [...presetPool].sort(() => 0.5 - Math.random());
+-            const titlePreset = shuffled[0];
+-            const subtitlePreset = shuffled.length > 1 ? shuffled[1] : shuffled[0];
+-
+             const { title, subtitle } = smartSplitText(text);
++            const pair = DESIGN_TOKENS.fontPairs[Math.floor(Math.random() * DESIGN_TOKENS.fontPairs.length)];
++            const themeColors = DESIGN_TOKENS.colors[selectedVibe] || DESIGN_TOKENS.colors.modern;
+             const layers: TextLayer[] = [];
+ 
++            // Layout types: 'center', 'asymmetric', 'bottom-heavy'
++            const layouts = ['center', 'asymmetric', 'bottom-heavy'];
++            const selectedLayout = selectedVibe === 'impact' ? layouts[Math.floor(Math.random() * layouts.length)] : 'center';
++
++            // Title Layer
+             const titleFontSize = calculateFontSize(title.length, true);
++
++            let titleX = 540;
++            let titleY = subtitle ? 480 : 540;
++            let textAlign: 'left' | 'center' | 'right' = 'center';
++
++            if (selectedLayout === 'asymmetric') {
++                titleX = 100;
++                titleY = 300;
++                textAlign = 'left';
++            } else if (selectedLayout === 'bottom-heavy') {
++                titleY = 700;
++            }
++
+             const titleLayer: TextLayer = {
+                 id: uuidv4(),
+-                text: title,
+-                x: 540,
+-                y: subtitle ? 400 : 540,
+-                width: 800,
+-                height: 150,
++                text: title.toUpperCase(),
++                x: titleX,
++                y: titleY,
++                width: selectedLayout === 'asymmetric' ? 800 : 900,
++                height: 200,
+                 style: {
+-                    fontFamily: titlePreset.style.fontFamily || 'Inter, sans-serif',
+-                    fontSize: titleFontSize,
+-                    fontWeight: titlePreset.style.fontWeight || 700,
+-                    color: titlePreset.style.color || '#FFFFFF',
+-                    backgroundColor: titlePreset.style.backgroundColor || 'transparent',
+-                    backgroundOpacity: titlePreset.style.backgroundOpacity || 1,
+-                    opacity: 1,
+-                    textShadow: titlePreset.style.textShadow || {
++                    fontFamily: pair.title,
++                    fontSize: selectedVibe === 'impact' ? titleFontSize * 1.5 : titleFontSize,
++                    fontWeight: 900,
++                    color: themeColors[0],
++                    backgroundColor: 'transparent',
++                    backgroundOpacity: 1,
++                    textAlign: textAlign,
++                    lineHeight: 0.9,
++                    letterSpacing: selectedVibe === 'impact' ? -4 : (selectedVibe === 'promo' ? 2 : 1),
++                    textTransform: 'uppercase',
++                    textShadow: {
+                         enabled: true,
+-                        x: 2,
+-                        y: 4,
+-                        blur: 8,
+-                        color: 'rgba(0,0,0,0.5)',
++                        x: 0,
++                        y: 0,
++                        blur: selectedVibe === 'impact' ? 40 : 20,
++                        color: selectedVibe === 'impact' ? 'rgba(0,0,0,0.8)' : (selectedVibe === 'promo' ? 'rgba(255,0,0,0.5)' : 'rgba(0,0,0,0.4)'),
+                     },
+-                    letterSpacing: titlePreset.style.letterSpacing || 0,
+-                    lineHeight: 1.2,
+-                    textAlign: 'center',
+-                    textTransform: titlePreset.style.textTransform || 'none',
+-                    textStroke: titlePreset.style.textStroke || {
+-                        enabled: false,
+-                        width: 2,
++                    textStroke: {
++                        enabled: selectedVibe === 'promo' || selectedVibe === 'impact',
++                        width: selectedVibe === 'impact' ? 3 : 2,
+                         color: '#000000',
+                     },
+-                    rotation: 0,
+-                    gradient: (selectedVibe === 'promo' || selectedVibe === 'modern') ? {
+-                        enabled: Math.random() > 0.3,
+-                        colors: selectedVibe === 'promo'
+-                            ? [['#FF0000', '#FFFF00'], ['#FF0080', '#FF8C00'], ['#FFD700', '#FF4500']][Math.floor(Math.random() * 3)]
+-                            : [['#00F2FE', '#4FACFE'], ['#43E97B', '#38F9D7'], ['#667EEA', '#764BA2']][Math.floor(Math.random() * 3)],
++                    gradient: (selectedVibe === 'promo' || selectedVibe === 'modern' || selectedVibe === 'impact') ? {
++                        enabled: true,
++                        colors: selectedVibe === 'impact'
++                            ? ['#22C55E', '#FFFFFF']
++                            : (selectedVibe === 'promo' ? ['#FF0000', '#FFCC00'] : ['#730bda', '#e0aaff']),
+                         type: 'linear',
+                         angle: 90,
+                     } : undefined,
++                    opacity: 1,
++                    rotation: selectedLayout === 'asymmetric' ? -5 : 0,
+                 },
+-                zIndex: 2,
++                zIndex: 10,
+                 locked: false,
+                 visible: true,
+             };
+             layers.push(titleLayer);
+ 
++            // Subtitle Layer
+             if (subtitle) {
+                 const subtitleFontSize = calculateFontSize(subtitle.length, false);
+                 const subtitleLayer: TextLayer = {
+                     id: uuidv4(),
+                     text: subtitle,
+                     x: 540,
+-                    y: 600,
+-                    width: 800,
+-                    height: 100,
++                    y: 620,
++                    width: 850,
++                    height: 150,
+                     style: {
+-                        fontFamily: subtitlePreset.style.fontFamily || 'Inter, sans-serif',
++                        fontFamily: pair.subtitle,
+                         fontSize: subtitleFontSize,
+-                        fontWeight: subtitlePreset.style.fontWeight || 400,
+-                        color: subtitlePreset.style.color || '#FFFFFF',
+-                        backgroundColor: subtitlePreset.style.backgroundColor || 'transparent',
+-                        backgroundOpacity: subtitlePreset.style.backgroundOpacity || 1,
+-                        opacity: 1,
+-                        textShadow: subtitlePreset.style.textShadow || {
++                        fontWeight: 500,
++                        color: themeColors[1],
++                        backgroundColor: 'transparent',
++                        backgroundOpacity: 1,
++                        textAlign: 'center',
++                        lineHeight: 1.4,
++                        letterSpacing: 0,
++                        textTransform: 'none',
++                        textShadow: {
+                             enabled: true,
+-                            x: 2,
+-                            y: 4,
+-                            blur: 8,
+-                            color: 'rgba(0,0,0,0.5)',
++                            x: 1,
++                            y: 2,
++                            blur: 4,
++                            color: 'rgba(0,0,0,0.3)',
+                         },
+-                        letterSpacing: subtitlePreset.style.letterSpacing || 0,
+-                        lineHeight: 1.4,
+-                        textAlign: 'center',
+-                        textTransform: subtitlePreset.style.textTransform || 'none',
+-                        textStroke: subtitlePreset.style.textStroke || {
++                        textStroke: {
+                             enabled: false,
+-                            width: 2,
++                            width: 1,
+                             color: '#000000',
+                         },
++                        opacity: 0.9,
+                         rotation: 0,
+                     },
+-                    zIndex: 1,
++                    zIndex: 9,
+                     locked: false,
+                     visible: true,
+                 };
+                 layers.push(subtitleLayer);
+             }
+ 
++            // Decorative "Magic" Layer for specific vibes
++            if (selectedVibe === 'therapy' || selectedVibe === 'quote') {
++                const decoratorLayer: TextLayer = {
++                    id: uuidv4(),
++                    text: selectedVibe === 'therapy' ? '­ƒî┐' : 'ÔÇ£',
++                    x: 540,
++                    y: subtitle ? 350 : 400,
++                    width: 200,
++                    height: 100,
++                    style: {
++                        fontFamily: pair.title,
++                        fontSize: 120,
++                        fontWeight: 400,
++                        color: themeColors[2],
++                        backgroundColor: 'transparent',
++                        backgroundOpacity: 1,
++                        textAlign: 'center',
++                        lineHeight: 1,
++                        letterSpacing: 0,
++                        textTransform: 'none',
++                        textShadow: {
++                            enabled: true,
++                            x: 0,
++                            y: 0,
++                            blur: 10,
++                            color: 'rgba(0,0,0,0.2)',
++                        },
++                        textStroke: {
++                            enabled: false,
++                            width: 1,
++                            color: '#000000',
++                        },
++                        opacity: 0.4,
++                        rotation: 0,
++                    },
++                    zIndex: 8,
++                    locked: false,
++                    visible: true,
++                };
++                layers.splice(0, 0, decoratorLayer); // Add behind
++            }
++
+             setPreviewLayers(layers);
+             setShowPreview(true);
+             setIsGenerating(false);
+-        }, 800);
++        }, 1200);
+     };
+ 
+     const handleConfirmPreview = () => {
+diff --git a/src/apps/impactar/components/EditorV2/PresetPanel.tsx b/src/apps/impactar/components/EditorV2/PresetPanel.tsx
+index 7c01146..b8dc35c 100644
+--- a/src/apps/impactar/components/EditorV2/PresetPanel.tsx
++++ b/src/apps/impactar/components/EditorV2/PresetPanel.tsx
+@@ -1,6 +1,6 @@
+ import { useState } from 'react';
+ import { textPresets, presetCategories } from './data/presets';
+-import { TextPreset } from './types';
++import { TextPreset, CompositionPreset } from './types';
+ import {
+     LayoutGrid,
+     Sparkles,
+@@ -11,8 +11,6 @@ import {
+     PartyPopper,
+     Briefcase,
+     Share2,
+-    Search,
+-    Plus,
+     Brain,
+     HeartPulse,
+     Wind,
+@@ -25,6 +23,7 @@ import {
+     Quote,
+     Stethoscope,
+     Zap,
++    Layout,
+     Star,
+     Rocket,
+     Instagram,
+@@ -40,192 +39,128 @@ import {
+ } from 'lucide-react';
+ 
+ const iconMap: Record<string, typeof LayoutGrid> = {
+-    LayoutGrid,
+-    Sparkles,
+-    Tag,
+-    Minus,
+-    Bold,
+-    Crown,
+-    PartyPopper,
+-    Briefcase,
+-    Share2,
+-    Brain,
+-    HeartPulse,
+-    Wind,
+-    Users,
+-    Shield,
+-    Lightbulb,
+-    Flower2,
+-    Eye,
+-    HeartHandshake,
+-    Quote,
+-    Stethoscope,
+-    Zap,
+-    Star,
+-    Rocket,
+-    Instagram,
+-    Moon,
+-    Sun,
+-    Camera,
+-    Layers,
+-    Palette,
+-    Monitor,
+-    Smartphone,
+-    Trophy,
+-    Coffee,
++    LayoutGrid, Sparkles, Tag, Minus, Bold, Crown, PartyPopper, Briefcase, Share2, Brain,
++    HeartPulse, Wind, Users, Shield, Lightbulb, Flower2, Eye, HeartHandshake, Quote,
++    Stethoscope, Zap, Layout, Star, Rocket, Instagram, Moon, Sun, Camera, Layers, Palette,
++    Monitor, Smartphone, Trophy, Coffee,
+ };
+ 
++function isCompositionPreset(p: TextPreset | CompositionPreset): p is CompositionPreset {
++    return 'layers' in p;
++}
++
+ interface PresetPanelProps {
+-    onAddPreset: (preset: TextPreset) => void;
+-    onOpenWizard: () => void;
++    onAddPreset: (preset: TextPreset | CompositionPreset) => void;
++    selectedCategory?: string;
++    onCategoryChange?: (category: string) => void;
+ }
+ 
+-export function PresetPanel({ onAddPreset, onOpenWizard }: PresetPanelProps) {
+-    const [selectedCategory, setSelectedCategory] = useState<string>('todos');
+-    const [searchQuery, setSearchQuery] = useState('');
++export function PresetPanel({ onAddPreset, selectedCategory: externalCategory, onCategoryChange }: PresetPanelProps) {
++    const [internalCategory, setInternalCategory] = useState<string>('todos');
++
++    const selectedCategory = externalCategory ?? internalCategory;
++    const setSelectedCategory = onCategoryChange ?? setInternalCategory;
+ 
+     const filteredPresets = textPresets.filter((preset) => {
+-        const matchesCategory = selectedCategory === 'todos' || preset.category === selectedCategory;
+-        const matchesSearch =
+-            searchQuery === '' ||
+-            preset.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+-            preset.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
+-            preset.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+-        return matchesCategory && matchesSearch;
++        return selectedCategory === 'todos' || preset.category === selectedCategory;
+     });
+ 
+     return (
+-        <div className="flex flex-col h-full bg-[#12121a]">
+-            {/* Search */}
+-            <div className="p-4 border-b border-gray-700/50">
+-                <div className="relative">
+-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+-                    <input
+-                        type="text"
+-                        value={searchQuery}
+-                        onChange={(e) => setSearchQuery(e.target.value)}
+-                        placeholder="Buscar presets..."
+-                        className="w-full bg-gray-800/50 border border-gray-700 rounded-lg pl-10 pr-4 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-inner"
+-                    />
+-                </div>
+-            </div>
+-
+-            {/* Magic Button */}
+-            <div className="px-4 py-3 border-b border-gray-700/50">
++        <div className="flex flex-col h-full w-full">
++            {/* Categories Strip */}
++            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar mb-2 px-1 shrink-0">
+                 <button
+-                    onClick={onOpenWizard}
+-                    className="w-full bg-gradient-to-r from-purple-600/80 to-indigo-600/80 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-purple-900/30 transition-all hover:scale-[1.02] active:scale-[0.98] border border-white/5"
++                    onClick={() => setSelectedCategory('todos')}
++                    className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-all ${selectedCategory === 'todos'
++                        ? 'bg-[#8c25f4] text-white shadow-lg shadow-[#8c25f4]/20'
++                        : 'bg-[#2d2438] text-slate-400 hover:bg-[#3d3448] hover:text-white'
++                        }`}
+                 >
+-                    <Sparkles className="w-5 h-5" />
+-                    <span>Ô£¿ Criar com IA</span>
++                    Todos
+                 </button>
++                {presetCategories.map((cat) => {
++                    const Icon = iconMap[cat.icon] || Tag;
++                    return (
++                        <button
++                            key={cat.id}
++                            onClick={() => setSelectedCategory(cat.id)}
++                            className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-all flex items-center gap-1.5 ${selectedCategory === cat.id
++                                ? 'bg-[#8c25f4] text-white shadow-lg shadow-[#8c25f4]/20'
++                                : 'bg-[#2d2438] text-slate-400 hover:bg-[#3d3448] hover:text-white'
++                                }`}
++                        >
++                            <Icon className="w-3 h-3" />
++                            {cat.name}
++                        </button>
++                    );
++                })}
+             </div>
+ 
+-            {/* Categories */}
+-            <div className="px-2 py-2 border-b border-gray-700/50 overflow-y-auto max-h-48 scrollbar-thin">
+-                {/* General Categories */}
+-                <div className="flex flex-wrap gap-1 mb-2">
+-                    {presetCategories.filter((_, i) => i < 9).map((category) => {
+-                        const IconComponent = iconMap[category.icon] || LayoutGrid;
+-                        return (
+-                            <button
+-                                key={category.id}
+-                                onClick={() => setSelectedCategory(category.id)}
+-                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${selectedCategory === category.id
+-                                    ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40'
+-                                    : 'bg-gray-800/50 text-gray-400 hover:bg-gray-700 hover:text-white'
+-                                    }`}
+-                            >
+-                                <IconComponent className="w-3 h-3" />
+-                                {category.name}
+-                            </button>
+-                        );
+-                    })}
+-                </div>
+-                {/* Therapy Label */}
+-                <div className="flex items-center gap-2 my-2">
+-                    <span className="text-[10px] font-bold text-purple-400 uppercase tracking-widest pl-1">­ƒºá Terapia</span>
+-                    <div className="flex-1 h-px bg-purple-800/30"></div>
+-                </div>
+-                {/* Therapy Categories */}
+-                <div className="flex flex-wrap gap-1 mb-1">
+-                    {presetCategories.filter((_, i) => i >= 9).map((category) => {
+-                        const IconComponent = iconMap[category.icon] || LayoutGrid;
+-                        return (
+-                            <button
+-                                key={category.id}
+-                                onClick={() => setSelectedCategory(category.id)}
+-                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${selectedCategory === category.id
+-                                    ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40'
+-                                    : 'bg-gray-800/50 text-purple-300/60 hover:bg-purple-900/60 hover:text-purple-200'
+-                                    }`}
+-                            >
+-                                <IconComponent className="w-3 h-3" />
+-                                {category.name}
+-                            </button>
+-                        );
+-                    })}
+-                </div>
+-            </div>
+-
+-            {/* Preset Grid */}
+-            <div className="flex-1 overflow-y-auto p-3 scrollbar-thin">
+-                <div className="grid grid-cols-2 gap-2">
++            {/* Presets Horizontal Scroll */}
++            <div className="flex-1 overflow-x-auto overflow-y-hidden custom-scrollbar px-1">
++                <div className="flex gap-4 h-full items-center">
++                    {/* Presets List */}
+                     {filteredPresets.map((preset) => (
+                         <button
+                             key={preset.id}
+                             onClick={() => onAddPreset(preset)}
+-                            className="group relative bg-[#1e1e2e] rounded-xl overflow-hidden border border-gray-700/50 hover:border-blue-500/50 transition-all hover:scale-[1.02] text-left shadow-lg"
++                            className="h-20 min-w-[120px] shrink-0 rounded-xl bg-[#0a0a0a] border border-[#2d2438] overflow-hidden group hover:border-[#8c25f4] transition-all relative"
+                         >
+-                            {/* Preview */}
+-                            <div
+-                                className="h-20 flex items-center justify-center p-3 relative overflow-hidden"
+-                                style={{
+-                                    background: preset.style.backgroundColor && preset.style.backgroundColor !== 'transparent'
+-                                        ? preset.style.backgroundColor
+-                                        : 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+-                                }}
+-                            >
+-                                <span
+-                                    className="text-center line-clamp-2 pointer-events-none"
+-                                    style={{
+-                                        fontFamily: preset.style.fontFamily,
+-                                        fontSize: Math.min(preset.style.fontSize || 24, 24),
+-                                        fontWeight: preset.style.fontWeight,
+-                                        color: preset.style.color,
+-                                        textShadow: preset.style.textShadow?.enabled
+-                                            ? `${preset.style.textShadow.x / 2}px ${preset.style.textShadow.y / 2}px ${preset.style.textShadow.blur / 2}px ${preset.style.textShadow.color}`
+-                                            : undefined,
+-                                        letterSpacing: (preset.style.letterSpacing || 0) / 2,
+-                                        textTransform: preset.style.textTransform,
+-                                    }}
+-                                >
+-                                    {preset.preview}
+-                                </span>
+-                            </div>
+-
+-                            {/* Info */}
+-                            <div className="p-2 bg-gray-900/90 border-t border-gray-700/30">
+-                                <div className="text-[11px] font-semibold text-gray-200 truncate">{preset.name}</div>
+-                                <div className="text-[9px] text-gray-500 capitalize">{preset.category}</div>
++                            <div className="absolute inset-0 flex items-center justify-center p-2">
++                                {isCompositionPreset(preset) ? (
++                                    <div className="flex flex-col gap-0.5 items-center">
++                                        <span
++                                            style={{
++                                                fontFamily: preset.layers[0]?.style.fontFamily || 'Inter, sans-serif',
++                                                fontWeight: preset.layers[0]?.style.fontWeight || 600,
++                                                color: preset.layers[0]?.style.color === 'transparent' ? '#FFFFFF' : (preset.layers[0]?.style.color || '#FFFFFF'),
++                                                fontSize: '10px',
++                                                textTransform: preset.layers[0]?.style.textTransform,
++                                                textShadow: preset.layers[0]?.style.textShadow?.enabled ? '0 2px 4px rgba(0,0,0,0.5)' : 'none',
++                                                WebkitTextStroke: preset.layers[0]?.style.textStroke?.enabled
++                                                    ? `${preset.layers[0].style.textStroke.width / 10}px ${preset.layers[0].style.textStroke.color}`
++                                                    : 'none',
++                                            }}
++                                        >
++                                            {preset.layers[0]?.text.slice(0, 10)}
++                                        </span>
++                                        {preset.layers[1] && (
++                                            <span
++                                                className="opacity-50"
++                                                style={{
++                                                    fontFamily: preset.layers[1].style.fontFamily || 'Inter, sans-serif',
++                                                    fontSize: '8px',
++                                                    color: preset.layers[1].style.color === 'transparent' ? '#FFFFFF' : (preset.layers[1].style.color || '#FFFFFF'),
++                                                }}
++                                            >
++                                                {preset.layers[1].text.slice(0, 10)}
++                                            </span>
++                                        )}
++                                    </div>
++                                ) : (
++                                    <span
++                                        style={{
++                                            fontFamily: preset.style.fontFamily,
++                                            fontWeight: preset.style.fontWeight,
++                                            color: preset.style.color === 'transparent' ? '#FFFFFF' : preset.style.color,
++                                            textShadow: preset.style.textShadow?.enabled
++                                                ? `${preset.style.textShadow.x / 5}px ${preset.style.textShadow.y / 5}px ${preset.style.textShadow.blur / 5}px ${preset.style.textShadow.color}`
++                                                : 'none',
++                                            fontSize: '12px',
++                                            textAlign: 'center',
++                                            lineHeight: 1.2,
++                                        }}
++                                    >
++                                        {preset.preview || preset.text}
++                                    </span>
++                                )}
+                             </div>
+-
+-                            {/* Add Button Overlay */}
+-                            <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors pointer-events-none flex items-center justify-center">
+-                                <div className="w-7 h-7 bg-blue-600 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all shadow-lg">
+-                                    <Plus className="w-4 h-4" />
+-                                </div>
++                            <div className="absolute bottom-0 left-0 right-0 bg-black/80 py-1 px-2 text-[9px] text-slate-400 text-center opacity-0 group-hover:opacity-100 transition-opacity">
++                                {preset.name}
+                             </div>
+                         </button>
+                     ))}
+                 </div>
+-
+-                {filteredPresets.length === 0 && (
+-                    <div className="text-center py-12 text-gray-500">
+-                        <LayoutGrid className="w-10 h-10 mx-auto mb-3 opacity-20" />
+-                        <p className="text-sm">Nenhum preset encontrado</p>
+-                    </div>
+-                )}
+             </div>
+         </div>
+     );
+diff --git a/src/apps/impactar/components/EditorV2/data/presets.ts b/src/apps/impactar/components/EditorV2/data/presets.ts
+index 5a96329..4269a4c 100644
+--- a/src/apps/impactar/components/EditorV2/data/presets.ts
++++ b/src/apps/impactar/components/EditorV2/data/presets.ts
+@@ -1,6 +1,726 @@
+-import { TextPreset } from '../types';
++import { TextPreset, CompositionPreset } from '../types';
+ 
+-export const textPresets: TextPreset[] = [
++export const textPresets: (TextPreset | CompositionPreset)[] = [
++  // ==================== IMPACTO DESIGNER (Novos) ====================
++  {
++    id: 'comp-1',
++    name: 'Summer Vibe (Impact)',
++    category: 'impact',
++    preview: 'SUMMER GIRLS',
++    layers: [
++      {
++        text: 'SUMMER',
++        relativeX: 0.5,
++        relativeY: 0.3,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 180,
++          color: '#22C55E', // Neon Green
++          textAlign: 'center',
++          letterSpacing: -5,
++          lineHeight: 0.8,
++        }
++      },
++      {
++        text: 'GIRLS',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 140,
++          color: 'transparent',
++          textStroke: { enabled: true, width: 2, color: '#FFFFFF' },
++          textAlign: 'center',
++          fontWeight: 900,
++          letterSpacing: 10,
++        }
++      },
++      {
++        text: 'NEW VIDEO OUT NOW',
++        relativeX: 0.5,
++        relativeY: 0.85,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 32,
++          color: '#000000',
++          backgroundColor: '#22C55E',
++          textAlign: 'center',
++          fontWeight: 700,
++          letterSpacing: 2,
++        }
++      }
++    ],
++    tags: ['impact', 'summer', 'trendy', 'designer'],
++  },
++  {
++    id: 'comp-2',
++    name: 'Luxury Wedding',
++    category: 'impact',
++    preview: 'ANNE & DAVID',
++    layers: [
++      {
++        text: 'ANNE',
++        relativeX: 0.5,
++        relativeY: 0.35,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 84,
++          color: '#1A1A1A',
++          textAlign: 'center',
++          fontWeight: 300,
++          letterSpacing: 20,
++        }
++      },
++      {
++        text: '&',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Dancing Script, cursive',
++          fontSize: 64,
++          color: '#D4AF37',
++          textAlign: 'center',
++        }
++      },
++      {
++        text: 'DAVID',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 84,
++          color: '#1A1A1A',
++          textAlign: 'center',
++          fontWeight: 300,
++          letterSpacing: 20,
++        }
++      },
++      {
++        text: 'SAVE THE DATE ÔÇó APRIL 03',
++        relativeX: 0.5,
++        relativeY: 0.7,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 18,
++          color: '#666666',
++          textAlign: 'center',
++          fontWeight: 600,
++          letterSpacing: 4,
++        }
++      }
++    ],
++    tags: ['wedding', 'luxury', 'elegant', 'minimal'],
++  },
++  {
++    id: 'comp-3',
++    name: 'Fashion Brutalist',
++    category: 'impact',
++    preview: 'FASHION SALE',
++    layers: [
++      {
++        text: 'CRAZY',
++        relativeX: 0.3,
++        relativeY: 0.2,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 64,
++          color: '#FFFFFF',
++          backgroundColor: '#000000',
++          fontWeight: 900,
++          rotation: -5,
++        }
++      },
++      {
++        text: 'FASHION',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 160,
++          color: '#E1306C',
++          textAlign: 'center',
++          letterSpacing: -2,
++        }
++      },
++      {
++        text: 'SALE',
++        relativeX: 0.7,
++        relativeY: 0.6,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 120,
++          color: '#000000',
++          fontWeight: 900,
++          textStroke: { enabled: true, width: 4, color: '#FFFFFF' },
++          textShadow: { enabled: true, x: 8, y: 8, blur: 0, color: '#E1306C' },
++        }
++      }
++    ],
++    tags: ['fashion', 'brutalist', 'impact', 'sale'],
++  },
++  {
++    id: 'comp-4',
++    name: 'Tech Modern',
++    category: 'impact',
++    preview: 'FUTURE IS NOW',
++    layers: [
++      {
++        text: 'THE FUTURE',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 96,
++          fontWeight: 900,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          gradient: {
++            enabled: true,
++            colors: ['#00D4FF', '#6C5CE7'],
++            type: 'linear',
++            angle: 90
++          }
++        }
++      },
++      {
++        text: 'IS NOW',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 120,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          letterSpacing: 20,
++          opacity: 0.3,
++        }
++      }
++    ],
++    tags: ['tech', 'modern', 'gradient', 'impact'],
++  },
++  // ==================== TEMPLATES TERAP├èUTICOS (Novos) ====================
++  {
++    id: 'therapy-temp-1',
++    name: 'Alerta Sa├║de Mental',
++    category: 'templates',
++    preview: 'SA├ÜDE MENTAL',
++    layers: [
++      {
++        text: 'O BRASIL EST├ü',
++        relativeX: 0.5,
++        relativeY: 0.35,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 80,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 700,
++        }
++      },
++      {
++        text: 'ADOECENDO',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 120,
++          color: '#E63946',
++          textAlign: 'center',
++          fontWeight: 900,
++          letterSpacing: -2,
++        }
++      },
++      {
++        text: 'EM SIL├èNCIO',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 80,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 700,
++        }
++      },
++      {
++        text: '546 mil afastamentos por sa├║de mental em 2025',
++        relativeX: 0.5,
++        relativeY: 0.7,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 32,
++          color: '#F8F9FA',
++          textAlign: 'center',
++          fontWeight: 400,
++          opacity: 0.9,
++        }
++      }
++    ],
++    tags: ['terapia', 'sa├║de mental', 'impacto', 'alerta'],
++  },
++  {
++    id: 'therapy-temp-2',
++    name: 'Pergunta Reflexiva',
++    category: 'templates',
++    preview: 'NO SEU LIMITE?',
++    layers: [
++      {
++        text: 'E SE O SEU CORPO',
++        relativeX: 0.5,
++        relativeY: 0.3,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 90,
++          color: '#FFFFFF',
++          textAlign: 'center',
++        }
++      },
++      {
++        text: 'ESTIVER NO LIMITE',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 90,
++          color: '#FFFFFF',
++          textAlign: 'center',
++        }
++      },
++      {
++        text: 'E VOC├è AINDA N├âO PERCEBEU?',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 72,
++          color: '#FF6B6B',
++          textAlign: 'center',
++          fontWeight: 900,
++          lineHeight: 1,
++        }
++      }
++    ],
++    tags: ['ansiedade', 'insight', 'corpo', 'terapia'],
++  },
++  {
++    id: 'therapy-temp-3',
++    name: 'Cita├º├úo Terap├¬utica',
++    category: 'templates',
++    preview: 'REF├ÜGIO...',
++    layers: [
++      {
++        text: 'ÔÇ£',
++        relativeX: 0.2,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 200,
++          color: '#FF6B6B',
++          textAlign: 'center',
++          opacity: 0.4,
++        }
++      },
++      {
++        text: 'A bebida tinha se tornado o meu ref├║gio e, ao mesmo tempo, minha pior inimiga.',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 64,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          lineHeight: 1.3,
++          fontWeight: 400,
++          fontStyle: 'italic' as any,
++        }
++      },
++      {
++        text: 'DEPOIMENTO REAL ÔÇó TRG',
++        relativeX: 0.5,
++        relativeY: 0.8,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 20,
++          color: '#F8F9FA',
++          textAlign: 'center',
++          fontWeight: 600,
++          letterSpacing: 4,
++          opacity: 0.6,
++        }
++      }
++    ],
++    tags: ['cita├º├úo', 'depoimento', 'terapia', 'elegante'],
++  },
++  {
++    id: 'therapy-temp-4',
++    name: 'Mentalidade Pr├│spera',
++    category: 'templates',
++    preview: 'MENTE PR├ôSPERA',
++    layers: [
++      {
++        text: 'PROJETO',
++        relativeX: 0.5,
++        relativeY: 0.35,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 24,
++          color: '#1A1A1A',
++          textAlign: 'center',
++          fontWeight: 500,
++          letterSpacing: 8,
++        }
++      },
++      {
++        text: 'ARQUITETURA',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Oswald, sans-serif',
++          fontSize: 100,
++          color: '#000000',
++          textAlign: 'center',
++          fontWeight: 300,
++          letterSpacing: 12,
++          textStroke: { enabled: true, width: 1, color: '#000000' },
++        }
++      },
++      {
++        text: 'DE UMA MENTE PR├ôSPERA',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 32,
++          color: '#8B4513',
++          textAlign: 'center',
++          fontWeight: 700,
++          letterSpacing: 2,
++        }
++      }
++    ],
++    tags: ['sucesso', 'mente', 'prosperidade', 'terapia'],
++  },
++  {
++    id: 'therapy-temp-5',
++    name: 'Autoacolhimento',
++    category: 'templates',
++    preview: 'AUTO-ACOLHIMENTO',
++    layers: [
++      {
++        text: 'VOC├è N├âO PRECISA',
++        relativeX: 0.5,
++        relativeY: 0.35,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 60,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 400,
++          letterSpacing: 2,
++        }
++      },
++      {
++        text: 'DAR CONTA DE TUDO',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 80,
++          color: '#E0AAFF',
++          textAlign: 'center',
++          fontWeight: 900,
++        }
++      },
++      {
++        text: 'SOZINHA.',
++        relativeX: 0.5,
++        relativeY: 0.55,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 60,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 400,
++        }
++      }
++    ],
++    tags: ['limites', 'autocuidado', 'colabora├º├úo', 'sa├║de'],
++  },
++  {
++    id: 'therapy-temp-6',
++    name: 'Raio-X Ansiedade',
++    category: 'templates',
++    preview: 'ANSIEDADE INFO',
++    layers: [
++      {
++        text: 'Sinais da',
++        relativeX: 0.25,
++        relativeY: 0.3,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 48,
++          color: '#FFFFFF',
++          fontStyle: 'italic',
++        }
++      },
++      {
++        text: 'ANSIEDADE',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 100,
++          color: '#FFD700',
++          fontWeight: 900,
++          textAlign: 'center',
++        }
++      },
++      {
++        text: '1. Agita├º├úo | 2. Ins├┤nia | 3. Medo',
++        relativeX: 0.5,
++        relativeY: 0.6,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 36,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          backgroundColor: 'rgba(0,0,0,0.3)',
++        }
++      }
++    ],
++    tags: ['ansiedade', 'lista', 'educativo', 'terapia'],
++  },
++  {
++    id: 'therapy-grad-1',
++    name: 'Impacto Vibrante',
++    category: 'templates',
++    preview: 'VIVA MELHOR',
++    layers: [
++      {
++        text: 'VIVA UMA VIDA',
++        relativeX: 0.5,
++        relativeY: 0.35,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 60,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 300,
++          letterSpacing: 10,
++        }
++      },
++      {
++        text: 'PLENA',
++        relativeX: 0.5,
++        relativeY: 0.48,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 140,
++          color: 'transparent',
++          textAlign: 'center',
++          fontWeight: 900,
++          gradient: {
++            enabled: true,
++            colors: ['#FF6B6B', '#FFD93D'],
++            type: 'linear',
++            angle: 90,
++          },
++          textShadow: { enabled: true, x: 0, y: 10, blur: 30, color: 'rgba(255,107,107,0.4)' }
++        }
++      },
++      {
++        text: 'O autoconhecimento ├® a chave\npara sua liberdade emocional.',
++        relativeX: 0.5,
++        relativeY: 0.65,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 36,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 400,
++          lineHeight: 1.4,
++          opacity: 0.8,
++        }
++      }
++    ],
++    tags: ['gradiente', 'impacto', 'vibrante', 'terapia'],
++  },
++  {
++    id: 'therapy-grad-2',
++    name: 'Eleg├óncia Zen',
++    category: 'templates',
++    preview: 'TRANQUILIDADE',
++    layers: [
++      {
++        text: 'PAUSA',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 180,
++          color: 'transparent',
++          textAlign: 'center',
++          fontWeight: 400,
++          fontStyle: 'italic',
++          gradient: {
++            enabled: true,
++            colors: ['#E0AAFF', '#BDE0FE'],
++            type: 'linear',
++            angle: 135,
++          },
++          opacity: 0.3,
++        }
++      },
++      {
++        text: 'ENCONTRE SUA PAZ',
++        relativeX: 0.5,
++        relativeY: 0.45,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 50,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 600,
++          letterSpacing: 4,
++        }
++      },
++      {
++        text: 'No sil├¬ncio, a alma fala.',
++        relativeX: 0.5,
++        relativeY: 0.52,
++        style: {
++          fontFamily: 'Playfair Display, serif',
++          fontSize: 42,
++          color: '#F8F9FA',
++          textAlign: 'center',
++          fontStyle: 'italic',
++        }
++      }
++    ],
++    tags: ['zen', 'elegante', 'calma', 'mindfulness'],
++  },
++  {
++    id: 'therapy-special-1',
++    name: 'Mentoria Premium',
++    category: 'templates',
++    preview: 'MENTORIA',
++    layers: [
++      {
++        text: 'NOVA TURMA',
++        relativeX: 0.5,
++        relativeY: 0.3,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 24,
++          color: '#FFD700',
++          textAlign: 'center',
++          fontWeight: 700,
++          letterSpacing: 8,
++        }
++      },
++      {
++        text: 'MENTORIA',
++        relativeX: 0.5,
++        relativeY: 0.4,
++        style: {
++          fontFamily: 'Bebas Neue, sans-serif',
++          fontSize: 120,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          letterSpacing: 2,
++        }
++      },
++      {
++        text: 'TRANSFORMA├ç├âO\nRELEMBRADA',
++        relativeX: 0.5,
++        relativeY: 0.52,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 48,
++          color: 'transparent',
++          textAlign: 'center',
++          fontWeight: 900,
++          gradient: {
++            enabled: true,
++            colors: ['#FFFFFF', '#94A3B8'],
++            type: 'linear',
++            angle: 90,
++          }
++        }
++      },
++      {
++        text: 'Vagas Limitadas ÔÇó Link na Bio',
++        relativeX: 0.5,
++        relativeY: 0.75,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 28,
++          color: '#FFFFFF',
++          backgroundColor: '#B45309',
++          textAlign: 'center',
++          fontWeight: 600,
++        }
++      }
++    ],
++    tags: ['mentoria', 'vendas', 'profissional', 'convite'],
++  },
++  {
++    id: 'therapy-tip-1',
++    name: 'Dica do Especialista',
++    category: 'templates',
++    preview: 'DICA DIA',
++    layers: [
++      {
++        text: '01',
++        relativeX: 0.15,
++        relativeY: 0.25,
++        style: {
++          fontFamily: 'Oswald, sans-serif',
++          fontSize: 120,
++          color: '#E63946',
++          opacity: 0.2,
++          fontWeight: 700,
++        }
++      },
++      {
++        text: 'DICA DO DIA',
++        relativeX: 0.15,
++        relativeY: 0.3,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 20,
++          color: '#FFFFFF',
++          fontWeight: 700,
++          letterSpacing: 2,
++        }
++      },
++      {
++        text: 'COMO DIZER N├âO\nSEM SE SENTIR CULPADO',
++        relativeX: 0.5,
++        relativeY: 0.48,
++        style: {
++          fontFamily: 'Montserrat, sans-serif',
++          fontSize: 64,
++          color: '#FFFFFF',
++          textAlign: 'center',
++          fontWeight: 900,
++          lineHeight: 1.1,
++        }
++      },
++      {
++        text: 'Coloque seus limites com clareza.',
++        relativeX: 0.5,
++        relativeY: 0.65,
++        style: {
++          fontFamily: 'Inter, sans-serif',
++          fontSize: 32,
++          color: '#D1D5DB',
++          textAlign: 'center',
++        }
++      }
++    ],
++    tags: ['dica', 'limites', 'educativo', 'terapia'],
++  },
+   // ==================== MOTIVACIONAIS (11) ====================
+   {
+     id: 'mot-1',
+@@ -4837,30 +5557,28 @@ export const textPresets: TextPreset[] = [
+ ];
+ 
+ export const presetCategories = [
++  { id: 'templates', name: 'Templates', icon: 'Layout' },
++  { id: 'impact', name: 'Premium UI', icon: 'Crown' },
+   { id: 'todos', name: 'Todos', icon: 'LayoutGrid' },
++  { id: 'saude-mental', name: 'Sa├║de Mental', icon: 'HeartPulse' },
++  { id: 'ansiedade', name: 'Ansiedade', icon: 'Wind' },
++  { id: 'relacionamentos', name: 'Relacionamento', icon: 'Users' },
+   { id: 'motivacional', name: 'Motivacional', icon: 'Sparkles' },
+   { id: 'promocional', name: 'Promocional', icon: 'Tag' },
+   { id: 'minimalista', name: 'Minimalista', icon: 'Minus' },
+-  { id: 'bold', name: 'Bold', icon: 'Bold' },
+-  { id: 'elegante', name: 'Elegante', icon: 'Crown' },
+-  { id: 'divertido', name: 'Divertido', icon: 'PartyPopper' },
++  { id: 'brutalismo', name: 'Brutalismo', icon: 'Square' },
++  { id: 'moderno', name: 'Moderno', icon: 'Zap' },
+   { id: 'corporativo', name: 'Corporativo', icon: 'Briefcase' },
+-  { id: 'social', name: 'Social Media', icon: 'Share2' },
+-  { id: 'y2k', name: 'Y2K Aesthetic', icon: 'Star' },
+-  { id: 'brutalista', name: 'Brutalista', icon: 'Zap' },
+-  { id: 'editorial', name: 'Editorial', icon: 'Camera' },
+-  { id: 'retro', name: 'Retro/Vintage', icon: 'Moon' },
+-  { id: 'gradient', name: 'Bold Gradients', icon: 'Palette' },
+-  // Terapia & Psicologia
+-  { id: 'autoconhecimento', name: 'Autoconhecimento', icon: 'Brain' },
+-  { id: 'saude-mental', name: 'Sa├║de Mental', icon: 'HeartPulse' },
+-  { id: 'ansiedade', name: 'Ansiedade', icon: 'Wind' },
+-  { id: 'relacionamentos', name: 'Relacionamentos', icon: 'Users' },
++  { id: 'infantil', name: 'Infantil', icon: 'Baby' },
++  { id: 'comida', name: 'Gastronomia', icon: 'Utensils' },
++  { id: 'tecnologia', name: 'Tecnologia', icon: 'Cpu' },
+   { id: 'limites', name: 'Limites', icon: 'Shield' },
+-  { id: 'emocional', name: 'Intelig├¬ncia Emocional', icon: 'Lightbulb' },
+-  { id: 'autocuidado', name: 'Autocuidado', icon: 'Flower2' },
+-  { id: 'mindfulness', name: 'Mindfulness', icon: 'Eye' },
+-  { id: 'trauma-cura', name: 'Trauma & Cura', icon: 'HeartHandshake' },
+-  { id: 'frases-terapeuticas', name: 'Frases Terap├¬uticas', icon: 'Quote' },
++  { id: 'emocional', name: 'Emocional', icon: 'Smile' },
++  { id: 'autocuidado', name: 'Autocuidado', icon: 'Coffee' },
++  { id: 'mindfulness', name: 'Mindfulness', icon: 'Flower' },
++  { id: 'trauma-cura', name: 'Trauma & Cura', icon: 'ZapOff' },
++  { id: 'frases-terapeuticas', name: 'Frases', icon: 'Quote' },
+   { id: 'consultorio', name: 'Consult├│rio', icon: 'Stethoscope' },
++  { id: 'autoconhecimento', name: 'Autoconhecimento', icon: 'Search' },
++  { id: 'produtividade', name: 'Produtividade', icon: 'Clock' },
+ ];
+diff --git a/src/apps/impactar/components/EditorV2/types.ts b/src/apps/impactar/components/EditorV2/types.ts
+index 0f9502e..de802fb 100644
+--- a/src/apps/impactar/components/EditorV2/types.ts
++++ b/src/apps/impactar/components/EditorV2/types.ts
+@@ -23,6 +23,7 @@ export interface TextStyle {
+         color: string;
+     };
+     rotation: number;
++    fontStyle?: 'normal' | 'italic';
+     gradient?: {
+         enabled: boolean;
+         colors: string[];
+@@ -54,7 +55,26 @@ export interface TextPreset {
+     tags: string[];
+ }
+ 
++export interface PresetLayer {
++    text: string;
++    style: Partial<TextStyle>;
++    relativeX: number; // 0 to 1
++    relativeY: number; // 0 to 1
++    width?: number;
++}
++
++export interface CompositionPreset {
++    id: string;
++    name: string;
++    category: PresetCategory;
++    preview: string;
++    layers: PresetLayer[];
++    tags: string[];
++}
++
+ export type PresetCategory =
++    | 'impact'
++    | 'templates'
+     | 'motivacional'
+     | 'promocional'
+     | 'minimalista'
+@@ -92,6 +112,7 @@ export interface EditorState {
+     backgroundImage: string | null;
+     canvasSize: CanvasSize;
+     zoom: number;
++    pan: { x: number; y: number };
+     history: TextLayer[][];
+     historyIndex: number;
+ }
+@@ -112,12 +133,13 @@ export const FONTS = [
+ ];
+ 
+ export const CANVAS_PRESETS = [
+-    { name: 'Instagram Post', width: 1080, height: 1080 },
+-    { name: 'Instagram Story', width: 1080, height: 1920 },
++    { name: 'Instagram Reels / Story', width: 1080, height: 1920 },
++    { name: 'Post Quadrado (1:1)', width: 1080, height: 1080 },
++    { name: 'Post Retangular (4:5)', width: 1080, height: 1350 },
+     { name: 'Facebook Post', width: 1200, height: 630 },
++    { name: 'Capa do Facebook', width: 820, height: 312 },
+     { name: 'Twitter Post', width: 1200, height: 675 },
+     { name: 'LinkedIn Post', width: 1200, height: 627 },
+     { name: 'YouTube Thumbnail', width: 1280, height: 720 },
+     { name: 'Pinterest Pin', width: 1000, height: 1500 },
+-    { name: 'Story 9:16', width: 1080, height: 1920 },
+ ];
+diff --git a/src/apps/impactar/components/EditorV2/useEditor.ts b/src/apps/impactar/components/EditorV2/useEditor.ts
+index 48e1a47..d8b8216 100644
+--- a/src/apps/impactar/components/EditorV2/useEditor.ts
++++ b/src/apps/impactar/components/EditorV2/useEditor.ts
+@@ -42,6 +42,7 @@ export function useEditor() {
+         backgroundImage: null,
+         canvasSize: CANVAS_PRESETS[0],
+         zoom: 1,
++        pan: { x: 0, y: 0 },
+         history: [[]],
+         historyIndex: 0,
+     });
+@@ -60,6 +61,15 @@ export function useEditor() {
+         });
+     }, []);
+ 
++    const setZoom = useCallback((zoom: number) => {
++        setState(prev => ({ ...prev, zoom: Math.max(0.1, Math.min(3, zoom)) }));
++    }, []);
++
++    const setPan = useCallback((pan: { x: number; y: number }) => {
++        setState(prev => ({ ...prev, pan }));
++    }, []);
++    // ... (rest of the file remains same, adding setters to return)
++
+     const addLayer = useCallback((preset?: TextPreset) => {
+         const presetStyle = preset?.style || {};
+ 
+@@ -193,7 +203,31 @@ export function useEditor() {
+     }, []);
+ 
+     const setCanvasSize = useCallback((size: { width: number; height: number; name: string }) => {
+-        setState(prev => ({ ...prev, canvasSize: size }));
++        setState(prev => {
++            const oldWidth = prev.canvasSize.width;
++            const oldHeight = prev.canvasSize.height;
++            const newWidth = size.width;
++            const newHeight = size.height;
++
++            if (oldWidth === newWidth && oldHeight === newHeight) {
++                return { ...prev, canvasSize: size };
++            }
++
++            const scaleX = newWidth / oldWidth;
++            const scaleY = newHeight / oldHeight;
++
++            const newLayers = prev.layers.map(layer => ({
++                ...layer,
++                x: layer.x * scaleX,
++                y: layer.y * scaleY,
++            }));
++
++            return {
++                ...prev,
++                canvasSize: size,
++                layers: newLayers
++            };
++        });
+     }, []);
+ 
+     const undo = useCallback(() => {
+@@ -245,5 +279,7 @@ export function useEditor() {
+         undo,
+         redo,
+         clearAll,
++        setZoom,
++        setPan,
+     };
+ }
